@@ -1,3 +1,5 @@
+import { placeholderImg } from './productImage.js';
+
 export default function KatalogNav({
   navView,
   setView,
@@ -79,7 +81,7 @@ export default function KatalogNav({
           onKeyDown={(e) => e.key === 'Enter' && setView('profile')}
         >
           <img
-            src={`https://via.placeholder.com/35x35/6366f1/ffffff?text=${customerInitials}`}
+            src={placeholderImg(customerInitials || 'G', 70, '#6366f1', '#ffffff')}
             alt=""
           />
           <span>{currentCustomer?.name || 'Guest'}</span>

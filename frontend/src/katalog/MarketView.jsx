@@ -48,11 +48,13 @@ export default function MarketView({
       </div>
 
       <div className="customer-main">
-        <div className="promo-banner">
-          <img
-            src="https://via.placeholder.com/900x160/6366f1/ffffff?text=Belanja+Mudah+%7C+Antar+Cepat"
-            alt="Promo"
-          />
+        <div className="promo-banner katalog-promo">
+          <div className="katalog-promo__text">
+            <span className="katalog-promo__eyebrow">Edja Corner</span>
+            <strong>Belanja Mudah | Antar Cepat</strong>
+            <span>Kebutuhan harian dari merek favoritmu, langsung ke rumah.</span>
+          </div>
+          <i className="fas fa-shopping-basket katalog-promo__icon" aria-hidden="true" />
         </div>
 
         <div className="filter-bar">

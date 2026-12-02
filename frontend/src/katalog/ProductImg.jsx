@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { productImgUrl } from './productImage.js';
+import { placeholderImg, productImgUrl } from './productImage.js';
 
 export default function ProductImg({ product, name, size = 400, className = '', alt = '' }) {
   const displayName = name || product?.name || 'Produk';
@@ -11,8 +11,8 @@ export default function ProductImg({ product, name, size = 400, className = '', 
   }, [displayName, size, product?.id, product?.image, product?.name]);
 
   const handleError = () => {
-    const label = encodeURIComponent(String(displayName).slice(0, 20));
-    setSrc(`https://via.placeholder.com/${size}x${size}/e2e8f0/475569?text=${label}`);
+    const fallback = placeholderImg(displayName, size);
+    if (src !== fallback) setSrc(fallback);
   };
 
   return (

@@ -1,27 +1,41 @@
 const PRODUCT_FILES = {
   'indomie-goreng': '/images/products/indomie-goreng.jpg',
+  'indomie-soto-spesial': '/images/products/indomie-soto-spesial.jpg',
   'telur-1kg': '/images/products/telur-1kg.jpg',
   'minyak-goreng': '/images/products/minyak-goreng.jpg',
   'beras-5kg': '/images/products/beras-5kg.jpg',
   'gula-pasir': '/images/products/gula-pasir.jpg',
+  'kecap-bango-520ml': '/images/products/kecap-bango-520ml.jpg',
   'kopi-sachet': '/images/products/kopi-sachet.jpg',
+  'nescafe-gold-sachet': '/images/products/nescafe-gold-sachet.jpg',
   'teh-botol': '/images/products/teh-botol.jpg',
+  'pocari-sweat-500ml': '/images/products/pocari-sweat-500ml.jpg',
+  'coca-cola-zero-1l': '/images/products/coca-cola-zero-1l.jpg',
   'roti-tawar': '/images/products/roti-tawar.jpg',
+  'sari-roti-coklat': '/images/products/sari-roti-coklat.jpg',
+  'nutella-spread': '/images/products/nutella-spread.jpg',
   'susu-uht': '/images/products/susu-uht.jpg',
+  'sunlight-jeruk-nipis': '/images/products/sunlight-jeruk-nipis.jpg',
 };
 
 const KEYWORD_RULES = [
+  { test: /indomie.*soto|soto\s*spesial/i, file: 'indomie-soto-spesial' },
   { test: /indomie|mie\s*instan|mi\s*goreng|mie\s*goreng/i, file: 'indomie-goreng' },
   { test: /telur|egg/i, file: 'telur-1kg' },
-  { test: /minyak/i, file: 'minyak-goreng' },
-  { test: /beras/i, file: 'beras-5kg' },
-  { test: /gula/i, file: 'gula-pasir' },
-  { test: /kopi|coffee/i, file: 'kopi-sachet' },
-  { test: /teh|tea|teh\s*botol/i, file: 'teh-botol' },
+  { test: /minyak|tropical/i, file: 'minyak-goreng' },
+  { test: /beras|sania/i, file: 'beras-5kg' },
+  { test: /gula|gulaku/i, file: 'gula-pasir' },
+  { test: /bango|kecap/i, file: 'kecap-bango-520ml' },
+  { test: /nescafe/i, file: 'nescafe-gold-sachet' },
+  { test: /kopi|coffee|cappuccino/i, file: 'kopi-sachet' },
+  { test: /pocari/i, file: 'pocari-sweat-500ml' },
+  { test: /coca[\s-]*cola/i, file: 'coca-cola-zero-1l' },
+  { test: /teh|tea|teh\s*botol|sosro/i, file: 'teh-botol' },
+  { test: /sandwich.*cok(e)?lat|sari\s*roti.*cok(e)?lat/i, file: 'sari-roti-coklat' },
   { test: /roti|bread/i, file: 'roti-tawar' },
-  { test: /susu|milk|uht/i, file: 'susu-uht' },
-  { test: /chitato|keripik|snack/i, file: 'indomie-goreng' },
-  { test: /sabun|deterjen|shampo/i, file: 'minyak-goreng' },
+  { test: /nutella/i, file: 'nutella-spread' },
+  { test: /susu|milk|uht|ultra\s*milk/i, file: 'susu-uht' },
+  { test: /sunlight|sabun\s*cuci\s*piring/i, file: 'sunlight-jeruk-nipis' },
 ];
 
 const CATEGORY_FALLBACK = {
@@ -101,8 +115,21 @@ export function productImgUrl(name, size = 400, product = null) {
   const key = resolveFileKey(name, product);
   if (key && PRODUCT_FILES[key]) return PRODUCT_FILES[key];
 
-  const label = encodeURIComponent(String(name || 'Produk').slice(0, 20));
-  return `https://via.placeholder.com/${size}x${size}/e2e8f0/475569?text=${label}`;
+  return placeholderImg(name, size);
+}
+
+/** Placeholder lokal (SVG data URL) — tidak bergantung layanan eksternal. */
+export function placeholderImg(text = 'Produk', size = 400, bg = '#e2e8f0', fg = '#475569') {
+  const label = String(text || 'Produk')
+    .slice(0, 20)
+    .replace(/[<>&"']/g, '');
+  const fontSize = Math.max(10, Math.round(size / (label.length > 3 ? 10 : 2.6)));
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">` +
+    `<rect width="100%" height="100%" fill="${bg}"/>` +
+    `<text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" ` +
+    `font-family="Inter,Arial,sans-serif" font-weight="700" font-size="${fontSize}" fill="${fg}">${label}</text></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
 export const PAYMENT_OPTIONS = [
