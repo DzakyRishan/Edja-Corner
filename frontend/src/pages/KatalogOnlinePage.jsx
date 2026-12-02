@@ -111,7 +111,9 @@ export default function KatalogOnlinePage() {
         {!sessionUser ? (
           <Link to="/">← Login</Link>
         ) : isCustomerSession ? (
-          <Link to="/">← Keluar / ganti akun</Link>
+          <button type="button" className="katalog-logout-btn" onClick={k.logoutCustomer}>
+            <i className="fas fa-sign-out-alt" /> Keluar
+          </button>
         ) : staffHome ? (
           <Link to={staffHome}>← Kembali ke dashboard {sessionUser.role}</Link>
         ) : null}

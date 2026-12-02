@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { api } from '../api/client.js';
+import PasswordInput from '../components/PasswordInput.jsx';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -124,9 +125,8 @@ export default function RegisterPage() {
                 <label htmlFor="password">
                   <i className="fas fa-lock" /> Password
                 </label>
-                <input
+                <PasswordInput
                   id="password"
-                  type="password"
                   placeholder="Buat password"
                   required
                   value={password}
@@ -137,9 +137,8 @@ export default function RegisterPage() {
                 <label htmlFor="confirmPassword">
                   <i className="fas fa-lock" /> Konfirmasi Password
                 </label>
-                <input
+                <PasswordInput
                   id="confirmPassword"
-                  type="password"
                   placeholder="Ulangi password"
                   required
                   value={confirmPassword}

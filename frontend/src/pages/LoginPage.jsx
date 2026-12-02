@@ -1,6 +1,7 @@
 import { useNavigate, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { api, setAuth, dashboardPathForRole, getStoredUser, getToken } from '../api/client.js';
+import PasswordInput from '../components/PasswordInput.jsx';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -88,8 +89,7 @@ export default function LoginPage() {
                 <label htmlFor="password">
                   <i className="fas fa-lock" /> Password
                 </label>
-                <input
-                  type="password"
+                <PasswordInput
                   id="password"
                   placeholder="Masukkan password"
                   required

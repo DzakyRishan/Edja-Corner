@@ -329,7 +329,7 @@ export function useKatalog() {
   const saveProfile = registerCustomer;
 
   const logoutCustomer = useCallback(() => {
-    if (!window.confirm('Logout customer?')) return;
+    if (!window.confirm('Yakin ingin keluar dari akun ini?')) return;
     clearAuth();
     navigate('/');
   }, [navigate]);
